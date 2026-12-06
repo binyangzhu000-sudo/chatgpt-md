@@ -94,6 +94,11 @@ export interface ChatBehaviorSettings {
   debugMode: boolean;
   /** System message that provides context about the Obsidian/ChatGPT MD plugin environment */
   pluginSystemMessage: string;
+  /**
+   * Hosts the user approved for receiving a stored provider API key, one
+   * `<provider id> <origin>` per line. Only ever read from plugin settings.
+   */
+  trustedCustomHosts: string;
 }
 
 /**
@@ -323,6 +328,7 @@ export const DEFAULT_SETTINGS: ChatGPT_MDSettings = {
   toolEnabledModels: getDefaultToolWhitelist(),
   debugMode: false,
   pluginSystemMessage: PLUGIN_SYSTEM_MESSAGE,
+  trustedCustomHosts: "",
 
   // Web Search
   webSearchProvider: "brave",
